@@ -130,8 +130,4 @@ Production-grade MLOps platform for e-commerce churn: CI/CD, drift detection, au
   <img src="https://streak-stats.demolab.com?user=kresnapandu&theme=tokyonight&hide_border=true" />
 </p>
 
-<p align="center">
-  <img src="https://ghchart.rshah.org/36BCF7/kresnapandu" alt="Contribution chart" width="100%" />
-</p>
-
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:2c5364,50:203a43,100:0f2027&height=110&section=footer" width="100%" />
