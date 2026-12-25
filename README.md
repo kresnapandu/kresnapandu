@@ -29,6 +29,8 @@ focus:
 currently: shipping small, sharp open-source tools for agent builders
 ```
 
+<img src="./media/activity.svg" width="100%" alt="Spider chart of my public GitHub contributions in the last 12 months: commits, issues, pull requests and code reviews. Updated daily." />
+
 ---
 
 ### 🚀 Featured projects
