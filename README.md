@@ -1,18 +1,17 @@
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:203a43,100:2c5364&height=200&section=header&text=Kresna%20Pandu%20Pratama&fontSize=46&fontColor=ffffff&fontAlignY=36&desc=Data%20Analyst%20%E2%80%A2%20LLM%20Engineer&descAlignY=58&descSize=18&animation=fadeIn" width="100%" />
-
 <p align="center">
-  <a href="https://github.com/kresnapandu">
-    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&pause=1000&color=36BCF7&center=true&vCenter=true&width=640&lines=Building+tools+for+AI+agents;Memory%2C+scopes+%26+multi-agent+systems;Fine-tuning+LLMs+for+Bahasa+Indonesia;Turning+data+into+decisions" alt="Typing SVG" />
+  <a href="https://kresnapandu.github.io/">
+    <img src="./media/banner.webp" width="100%" alt="Kresna Pandu, Data Analyst and AI Engineer. Short animations of LLM distillation, Parley, memwatch, scopelex, traffic forecasting and LifeSim Indonesia." />
   </a>
 </p>
 
 <p align="center">
+  <a href="https://kresnapandu.github.io/"><img src="https://img.shields.io/badge/Portfolio-2f7d32?style=for-the-badge&logo=githubpages&logoColor=white" alt="Portfolio" /></a>
   <a href="https://www.linkedin.com/in/kresnapandu/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" /></a>
   <a href="mailto:rfhwi625@gmail.com"><img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" /></a>
   <a href="https://parley-ai.fly.dev"><img src="https://img.shields.io/badge/Parley-Live%20Demo-8A2BE2?style=for-the-badge&logo=flydotio&logoColor=white" /></a>
   <a href="https://medium.com/@kresnapandu"><img src="https://img.shields.io/badge/Medium-000000?style=for-the-badge&logo=medium&logoColor=white" /></a>
   <a href="https://public.tableau.com/app/profile/kresna.pandu.pratama"><img src="https://img.shields.io/badge/Tableau-E97627?style=for-the-badge&logo=tableau&logoColor=white" /></a>
-  <img src="https://komarev.com/ghpvc/?username=kresnapandu&style=for-the-badge&color=2c5364&label=PROFILE+VIEWS" />
+  <img src="https://komarev.com/ghpvc/?username=kresnapandu&style=for-the-badge&color=2f7d32&label=PROFILE+VIEWS" />
 </p>
 
 ---
@@ -155,4 +154,4 @@ Production-grade MLOps platform for e-commerce churn: CI/CD, drift detection, au
   <img src="https://streak-stats.demolab.com?user=kresnapandu&theme=tokyonight&hide_border=true" />
 </p>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:2c5364,50:203a43,100:0f2027&height=110&section=footer" width="100%" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:2f7d32,50:1a3a20,100:0c120e&height=110&section=footer" width="100%" />

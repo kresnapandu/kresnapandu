@@ -1,0 +1,75 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Manrope:wght@500;700&family=JetBrains+Mono:wght@500&display=block" rel="stylesheet">
+<style>
+body{margin:0;background:#0c120e}svg{display:block}
+.h{font:600 52px Fraunces;fill:#eef6e8;letter-spacing:-.8px}.p{font:500 21px Manrope;fill:#a3b39c}.n{font:700 21px Manrope;fill:#9be37a}
+.b{font:700 20px Manrope;fill:#eef6e8}.m{font:500 19px "JetBrains Mono";fill:#eef6e8}.mu{fill:#a3b39c}.g{fill:#9be37a}.y{fill:#ffd68a}.r{fill:#ff9b85}
+.mid{text-anchor:middle}
+</style></head><body><svg id="s" width="1200" height="430" viewBox="0 0 1200 430" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+// Every frame is a pure function of time, so render.mjs can capture it exactly.
+const DUR=3.6, N=7; window.TOTAL=DUR*N;
+let BONSAI="", LIFE={};
+const cl=x=>Math.max(0,Math.min(1,x)), e=x=>{x=cl(x);return 1-Math.pow(1-x,3)}, at=(t,a,d=.5)=>e((t-a)/d), mix=(a,b,k)=>a+(b-a)*k;
+const T=(x,y,c,s,o=1,x2="")=>`<text x="${x}" y="${y}" class="${c}" opacity="${o}" ${x2}>${s}</text>`;
+const card=(x,y,w,h,o=1,st="#d6f0c8",so=.18)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="16" fill="#18231b" stroke="${st}" stroke-opacity="${so}" stroke-width="1.5" opacity="${o}"/>`;
+const head=(t,name,lines,sub)=>{const k=at(t,.05,.6),dy=(1-k)*14;return `<g transform="translate(0 ${dy})" opacity="${k}">`+T(64,130,"n",name)+lines.map((l,i)=>T(62,192+i*58,"h",l)).join("")+sub.map((l,i)=>T(64,192+lines.length*58-4+i*30,"p",l)).join("")+`</g>`};
+
+const scenes=[
+function intro(t){const k=1,sway=Math.sin(t/DUR*Math.PI*2)*.8;
+ return `<text x="62" y="196" style="font:600 92px Fraunces;letter-spacing:-2.5px" fill="#eef6e8">Kresna <tspan fill="#9be37a" font-style="italic">Pandu</tspan></text>`
+ +`<text x="64" y="252" style="font:600 32px Fraunces" fill="#eef6e8">Data Analyst &amp; AI Engineer</text>`
+ +T(64,300,"p","AI agents and ML for telecom networks,")+T(64,330,"p","and open-source tools for AI agents.")
+ +`<g transform="translate(735 8) rotate(${sway} 190 380) scale(.79)">${BONSAI}</g>`},
+function memwatch(t){const hit=at(t,1.35,.4),nw=at(t,1.9,.5);
+ const row=(y,k,old,neu,d)=>{const h=at(t,1.35+d,.35),n=at(t,1.85+d,.4),w=mix(250,60,cl((t-.3)/1.2));
+  return card(600,y,540,88,1,h>.5&&n<.5?"#ff9b85":n>.5?"#9be37a":"#d6f0c8",.18+.5*h)+T(624,y+36,"m mu",k)+T(770,y+36,"m"+(h>.5?" mu":""),old)
+  +`<line x1="766" x2="${766+h*(old.length*11.6+8)}" y1="${y+30}" y2="${y+30}" stroke="#ff9b85" stroke-width="2.5" opacity="${h>0?1:0}"/>`
+  +T(910+(1-n)*-12,y+36,"m g","→ "+neu,n)
+  +`<rect x="624" y="${y+58}" width="492" height="6" rx="3" fill="#2a382d"/><rect x="624" y="${y+58}" width="${mix(mix(492,190,cl((t-.2)/1.3)),492,n)}" height="6" rx="3" fill="${n>.5?"#9be37a":"#ffd68a"}"/>`};
+ const q=at(t,.75,.45);
+ return head(t,"memwatch",["Memories","go stale."],["It finds outdated facts before","an agent acts on them."])
+ +`<g opacity="${q}" transform="translate(0 ${(1-q)*10})"><rect x="600" y="52" width="540" height="62" rx="20" fill="#eef6e8"/><text x="624" y="90" style="font:700 20px Manrope" fill="#14231a">“I moved to Surabaya and started at Anthropic”</text></g>`
+ +row(138,"city","Jakarta","Surabaya",0)+row(242,"employer","Google","Anthropic",.2)+T(602,372,"m y","2 contradictions detected",at(t,2.3,.4))},
+function scopelex(t){const cx=800,cy=215,a=at(t,.5,.9),d=cl((t-1.3)/.55),dk=at(t,1.3,.55),back=at(t,1.85,.5),dx=mix(mix(1130,cx+152,dk),1040,back);
+ const ok=at(t,1.3,.3),no=at(t,1.9,.3);
+ return head(t,"scopelex",["What a scope","really means."],["Checks what each tool call does,","not only what the token says."])
+ +[190,150].map((r,i)=>`<circle cx="${cx}" cy="${cy}" r="${r*at(t,.1+i*.1,.6)}" fill="none" stroke="#9be37a" stroke-opacity="${.15+i*.5}" stroke-width="${i?2.5:1.5}" ${i?"":'stroke-dasharray="4 8"'}/>`).join("")
+ +`<circle cx="${cx}" cy="${cy}" r="${148*at(t,.2,.6)}" fill="#9be37a" fill-opacity=".07"/>`
+ +T(cx,150,"m g mid","email.send.internal",at(t,.4))
+ +`<circle cx="${mix(1130,cx,a)}" cy="${mix(120,192,a)}" r="11" fill="#9be37a" opacity="${at(t,.4,.2)}"/>`+T(cx,232,"m mid","finance@acme.example",ok)+T(cx,264,"b g mid","ALLOW",ok)
+ +`<circle cx="${dx}" cy="${mix(300,268,dk)+back*52}" r="11" fill="#ff9b85" opacity="${at(t,1.25,.2)}"/>`
+ +T(1036,360,"m mid","drop@evil.test",no)+T(1036,390,"b r mid","DENY",no)},
+function parley(t){const bub=(x,y,w,l,s,d,c)=>{const k=at(t,d,.45);return `<g opacity="${k}" transform="translate(0 ${(1-k)*12})">`+card(x,y,w,92,1,c,.75)+`<text x="${x+24}" y="${y+36}" style="font:700 19px Manrope" fill="${c}">${l}</text>`+T(x+24,y+68,"b",s)+`</g>`};
+ const bot=(x,y,c,on)=>`<g transform="translate(${x} ${y})" opacity="${.45+.55*on}"><line y1="-34" y2="-22" stroke="${c}" stroke-width="3"/><circle cy="-37" r="4" fill="${c}"/><rect x="-28" y="-22" width="56" height="44" rx="13" fill="#0c120e" stroke="${c}" stroke-width="3"/><circle cx="-10" r="4.5" fill="${c}"/><circle cx="10" r="4.5" fill="${c}"/></g>`;
+ const turn=t<1.4?0:t<2.3?1:0;
+ return head(t,"Parley",["Agents that","brainstorm."],["Expert agents meet over MCP","and take turns on an idea."])
+ +bot(612,105,"#9be37a",turn==0?1:0)+bot(1128,215,"#ffd68a",turn==1?1:0)+bot(612,325,"#9be37a",t>2.2?1:0)
+ +bub(668,58,380,"Pitch","Retrain on drift, not on a calendar.",.45,"#9be37a")+bub(692,169,380,"Challenge","What if labels arrive 30 days late?",1.35,"#ffd68a")+bub(668,280,380,"Wrap up","One plan, no judges or scores.",2.25,"#9be37a")},
+function dag(t){const X=i=>585+i*136,P={u:[0,130,"4G users"],l:[1,130,"Load"],s:[2,130,"Speed"],d:[3,130,"Data / user"],a:[4,215,"Traffic"],u5:[0,300,"5G users"],l5:[1,300,"Load"],s5:[2,300,"Speed"],d5:[3,300,"Data / user"]};
+ const E=[["u","l",.4],["l","s",.75],["s","d",1.1],["d","a",1.45],["u","u5",.6],["u5","l5",.95],["l5","s5",1.3],["s5","d5",1.65],["d5","a",2]];const on={u:.2,l:.65,s:1,d:1.35,a:2.2,u5:.85,l5:1.2,s5:1.55,d5:1.9};
+ let o="";for(const[a,b,d]of E){const p=P[a],q=P[b],k=at(t,d,.4),x1=X(p[0]),x2=X(q[0]);o+=`<line x1="${x1}" y1="${p[1]}" x2="${x2}" y2="${q[1]}" stroke="#d6f0c8" stroke-opacity=".18" stroke-width="2"/><line x1="${x1}" y1="${p[1]}" x2="${mix(x1,x2,k)}" y2="${mix(p[1],q[1],k)}" stroke="#9be37a" stroke-width="3" opacity="${k?1:0}"/>`}
+ for(const k in P){const p=P[k],v=at(t,on[k],.35),big=k=="a",r=big?24:14;o+=`<circle cx="${X(p[0])}" cy="${p[1]}" r="${r+Math.sin(v*Math.PI)*5}" fill="${v>.5?(big?"#ffd68a":"#9be37a"):"#233027"}" stroke="#0c120e" stroke-width="5"/>`+`<text x="${X(p[0])}" y="${p[1]+(big?56:p[1]<200?-32:46)}" class="b mid" opacity="${.45+.55*v}">${p[2]}</text>`}
+ return head(t,"Traffic forecasting at Huawei",["Every forecast","has a cause."],["18 connected steps predict 4G and","5G traffic after a network upgrade."])+o},
+function distill(t){const k=at(t,.9,1.1),r2=mix(20,62,k);let dots="";for(let i=0;i<14;i++){const q=cl((t-.6-i*.11)/.8);if(q>0&&q<1)dots+=`<circle cx="${mix(800,1010,q)}" cy="${215+Math.sin(i*2.4)*52*(1-q)}" r="5" fill="#ffd68a" opacity="${Math.sin(q*Math.PI)}"/>`}
+ return head(t,"LLM distillation, in progress",["Teach a","smaller model."],["Passing network troubleshooting","skills from a 14B model to a 1.5B."])
+ +`<circle cx="700" cy="215" r="${130*at(t,.05,.6)}" fill="#9be37a" fill-opacity=".1" stroke="#9be37a" stroke-width="2.5"/>`+`<text x="700" y="222" class="mid" style="font:600 62px Fraunces" fill="#eef6e8" opacity="${at(t,.3)}">14B</text>`+T(700,258,"b mu mid","teacher",at(t,.3))
+ +dots+`<circle cx="1072" cy="215" r="${r2}" fill="#9be37a" opacity="${at(t,.8,.3)}"/><text x="1072" y="226" class="mid" style="font:600 34px Fraunces" fill="#0f1a0c" opacity="${at(t,1.5)}">1.5B</text>`+T(1072,312,"b mu mid","student",at(t,1.5))},
+function lifesim(t){const names=Object.keys(LIFE),C=["#9be37a","#ffd68a","#5fc7b0","#c6f59f","#e9ffd9","#ff9b85","#8fb8ff","#a3b39c"],k=cl((t-.3)/1.9),x0=600,x1=940,y0=350,mx=2700;let o=`<line x1="${x0}" x2="${x1}" y1="${y0+6}" y2="${y0+6}" stroke="#d6f0c8" stroke-opacity=".25" stroke-width="1.5"/>`+T(x0,y0+36,"b mu","Age 18")+T(x1,y0+36,"b mu","40",1,'text-anchor="end"');
+ names.forEach((n,i)=>{const v=LIFE[n],m=(v.length-1)*k,pts=[];for(let j=0;j<=Math.floor(m);j++)pts.push([j,v[j]]);const f=Math.floor(m);if(f<v.length-1)pts.push([m,mix(v[f],v[f+1],m-f)]);const q=pts.map(p=>[(x0+p[0]/(v.length-1)*(x1-x0)).toFixed(1),(y0-p[1]/mx*290).toFixed(1)]),l=q[q.length-1];
+ o+=`<polyline points="${q.map(p=>p.join()).join(" ")}" fill="none" stroke="${C[i%8]}" stroke-width="3" stroke-linejoin="round"/><circle cx="${l[0]}" cy="${l[1]}" r="5" fill="${C[i%8]}"/>`;
+ if(["Computer Science","Medicine","Education (Teacher)"].includes(n))o+=T(958,+l[1]+7,"b",n.replace(" (Teacher)",""),at(t,2.2,.4))});
+ return head(t,"LifeSim Indonesia",["Eight majors,","many lives."],["Claude agents choose. 30,000 simulated","lives per major show the wealth gap."])+o}
+];
+const ORDER=["intro","distill","parley","memwatch","scopelex","dag","lifesim"];
+scenes.sort((a,b)=>ORDER.indexOf(a.name)-ORDER.indexOf(b.name));
+function bg(t){return `<defs><radialGradient id="g1"><stop offset="0" stop-color="#3f8a35" stop-opacity=".55"/><stop offset="1" stop-color="#3f8a35" stop-opacity="0"/></radialGradient><radialGradient id="g2"><stop offset="0" stop-color="#1f7a68" stop-opacity=".45"/><stop offset="1" stop-color="#1f7a68" stop-opacity="0"/></radialGradient></defs><rect width="1200" height="430" fill="#0c120e"/><ellipse cx="${930}" cy="${190}" rx="430" ry="330" fill="url(#g1)"/><ellipse cx="${60}" cy="440" rx="380" ry="240" fill="url(#g2)"/>`}
+const F=.3;
+window.seek=T0=>{const i=Math.min(N-1,Math.floor(T0/DUR)),t=T0-i*DUR;let o=1;if(t>DUR-F)o=cl((DUR-t)/F);
+ let inn=i==0?(t<F&&window.loopIn?t/F:1):1;
+ let tail=t>DUR-F&&i==N-1?`<g opacity="${1-o}">${scenes[0](0)}</g>`:"";
+ const dots=Array.from({length:N},(_,j)=>`<rect x="${64+j*30}" y="384" width="22" height="4" rx="2" fill="#d6f0c8" opacity=".18"/><rect x="${64+j*30}" y="384" width="${22*(j<i?1:j==i?t/DUR:0)}" height="4" rx="2" fill="#9be37a"/>`).join("");
+ document.getElementById("s").innerHTML=bg(T0)+`<g opacity="${o*inn}">${scenes[i](t)}</g>`+tail+dots};
+window.ready=(async()=>{const x=await(await fetch("bonsai.svg")).text();BONSAI=x.replace(/<style>[\s\S]*?<\/style>/,"").replace(/<\/?svg[^>]*>/g,"");LIFE=await(await fetch("lifesim_median.json")).json();
+ await Promise.all(["600 50px Fraunces","italic 600 50px Fraunces","500 20px Manrope","700 20px Manrope",'500 19px "JetBrains Mono"'].map(f=>document.fonts.load(f)));seek(0);return true})();
+</script></body></html>
