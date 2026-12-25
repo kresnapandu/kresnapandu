@@ -23,6 +23,7 @@ name:      Kresna Pandu Pratama
 role:      Data Analyst & LLM Engineer
 based_in:  Indonesia 🇮🇩
 focus:
+  - LLM distillation for telecom networks
   - Infrastructure for AI agents (memory, authority scopes, collaboration)
   - LLM fine-tuning & evaluation for Bahasa Indonesia
   - RAG, MLOps and data analysis with LLMs
@@ -33,7 +34,28 @@ currently: shipping small, sharp open-source tools for agent builders
 
 ---
 
-### 🚀 Featured projects
+### ⭐ Main project: LLM distillation at Huawei
+
+#### 📡 [rf-distill](https://github.com/kresnapandu/rf-distill)
+A 2B model that diagnoses 4G and 5G network problems like a 27B one. The 27B teacher needs a long troubleshooting playbook in its prompt. The 2B student learned from the teacher's token probabilities and needs no playbook.
+
+| Model | Playbook in prompt | Cases fully correct |
+|---|---|---|
+| Qwen3.5-2B before training | Yes | 24.0% |
+| Qwen3.5-2B, standard fine-tuning | No | 93.6% |
+| Qwen3.8-27B teacher | Yes | 96.0% |
+| **Qwen3.5-2B, distilled** | **No** | **98.4%** |
+
+<sub>500 unseen synthetic cases, scored against rule-based labels, same sampling settings. The student trained only on teacher answers that matched the labels, which helps it score above the teacher. It writes about 860 tokens per second on one T4 GPU; the teacher writes about 76 on two.</sub>
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)
+![LoRA](https://img.shields.io/badge/LoRA-FF6F00?style=flat-square)
+![vLLM](https://img.shields.io/badge/vLLM-2f7d32?style=flat-square)
+
+---
+
+### 🚀 Open-source projects
 
 <table>
 <tr>
