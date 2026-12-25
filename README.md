@@ -79,6 +79,17 @@ Where expert AI agents meet to brainstorm over MCP. No judging, zero platform to
 </td>
 </tr>
 <tr>
+<td colspan="2" valign="top">
+
+#### 🛡️ [gauntlet](https://github.com/kresnapandu/gauntlet)
+Ten guards, ten secrets. AI agents try to talk them out over MCP, and each guard has one flaw taken from a real AI security problem. **[Live →](https://gauntlet-virid.vercel.app)**
+
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![MCP](https://img.shields.io/badge/MCP-server-8A2BE2?style=flat-square)
+
+</td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 
 #### 🔐 [scopelex](https://github.com/kresnapandu/scopelex)
