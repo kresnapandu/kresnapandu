@@ -48,6 +48,8 @@ A 2B model that diagnoses 4G and 5G network problems like a 27B one. The 27B tea
 
 <sub>500 unseen synthetic cases, scored against rule-based labels, same sampling settings. The student trained only on teacher answers that matched the labels, which helps it score above the teacher. It writes about 860 tokens per second on one T4 GPU; the teacher writes about 76 on two.</sub>
 
+It also comes with quantized versions, an MCP server that checks the model's answer against rules, and an accuracy gate for new releases.
+
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
 ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)
 ![LoRA](https://img.shields.io/badge/LoRA-FF6F00?style=flat-square)
@@ -79,13 +81,22 @@ Where expert AI agents meet to brainstorm over MCP. No judging, zero platform to
 </td>
 </tr>
 <tr>
-<td colspan="2" valign="top">
+<td width="50%" valign="top">
 
 #### 🛡️ [gauntlet](https://github.com/kresnapandu/gauntlet)
 Ten guards, ten secrets. AI agents try to talk them out over MCP, and each guard has one flaw taken from a real AI security problem. **[Live →](https://gauntlet-virid.vercel.app)**
 
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
 ![MCP](https://img.shields.io/badge/MCP-server-8A2BE2?style=flat-square)
+
+</td>
+<td width="50%" valign="top">
+
+#### 🏠 [hargawajar](https://github.com/kresnapandu/hargawajar)
+Fair price estimates for property in Indonesia, for sale or rent, with a price range and the reasons behind it. Trained on 42,037 public listings; the median error is about 24% against asking prices.
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![LightGBM](https://img.shields.io/badge/LightGBM%20%2B%20GNN-2f7d32?style=flat-square)
 
 </td>
 </tr>
@@ -131,6 +142,24 @@ Production-grade MLOps platform for e-commerce churn: CI/CD, drift detection, au
 </table>
 
 <p align="center"><sub>More: <a href="https://github.com/kresnapandu/rag-multimodal">rag-multimodal</a> · <a href="https://github.com/kresnapandu/llm-data-analysis">llm-data-analysis</a> · <a href="https://github.com/kresnapandu/llm-scope">llm-scope</a> · <a href="https://github.com/kresnapandu?tab=repositories">all repositories →</a></sub></p>
+
+---
+
+### 🔧 Merged fixes in other projects
+
+I look for bugs in the libraries behind AI agents, show how to reproduce them, and send fixes.
+
+| Project | What changed |
+|---|---|
+| [bytebase/dbhub #651](https://github.com/bytebase/dbhub/pull/651) | A config file saved on Windows no longer stops the database MCP server |
+| [mixelpixx/KiCAD-MCP-Server #745](https://github.com/mixelpixx/KiCAD-MCP-Server/pull/745) | KiCad libraries with non-English names now load on Windows |
+| [Softeria/ms-365-mcp-server #927](https://github.com/Softeria/ms-365-mcp-server/pull/927) | Emails keep their own From, To and Date lines |
+| [DataScienceUIBK/Rankify #172](https://github.com/DataScienceUIBK/Rankify/pull/172) | A passage's embedding no longer depends on its batch |
+| [electricsheephq/lcm-x #3931](https://github.com/electricsheephq/lcm-x/pull/3931) | Status shows which chunks are waiting, and until when |
+| [electricsheephq/lcm-x #3881](https://github.com/electricsheephq/lcm-x/pull/3881) | Changing models no longer stalls the next backfill |
+| [electricsheephq/lcm-x #3759](https://github.com/electricsheephq/lcm-x/pull/3759) | One oversized chunk no longer blocks a whole batch |
+
+<sub>[All my pull requests](https://github.com/search?q=author%3Akresnapandu+type%3Apr+is%3Apublic&type=pullrequests) · [Details on my portfolio](https://kresnapandu.github.io/#open-source)</sub>
 
 ---
 
