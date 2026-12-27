@@ -7,7 +7,7 @@
 <p align="center">
   <a href="https://kresnapandu.github.io/"><img src="https://img.shields.io/badge/Portfolio-2f7d32?style=for-the-badge&logo=githubpages&logoColor=white" alt="Portfolio" /></a>
   <a href="https://www.linkedin.com/in/kresnapandu/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" /></a>
-  <a href="mailto:rfhwi625@gmail.com"><img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" /></a>
+  <a href="mailto:37.kresna@gmail.com"><img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" /></a>
   <a href="https://parley-ai.fly.dev"><img src="https://img.shields.io/badge/Parley-Live%20Demo-8A2BE2?style=for-the-badge&logo=flydotio&logoColor=white" /></a>
   <a href="https://medium.com/@kresnapandu"><img src="https://img.shields.io/badge/Medium-000000?style=for-the-badge&logo=medium&logoColor=white" /></a>
   <a href="https://public.tableau.com/app/profile/kresna.pandu.pratama"><img src="https://img.shields.io/badge/Tableau-E97627?style=for-the-badge&logo=tableau&logoColor=white" /></a>
